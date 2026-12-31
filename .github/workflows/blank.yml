@@ -1,0 +1,15 @@
+name: Servidor PS4 PKG Builder
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Iniciar servidor
+        run: |
+          echo "Servidor Linux iniciado!"
+          uname -a
+          df -h
