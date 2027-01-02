@@ -1,0 +1,19 @@
+name: Build PS4 PKG
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Verificar ambiente
+        run: |
+          echo "Preparando compilacao PS4"
+          uname -a
+          git --version
+          cmake --version
