@@ -13,10 +13,12 @@ jobs:
 
       - name: Baixar Godot PS4
         run: |
-          curl -L \
+          curl -fL --retry 3 \
             "https://github.com/luandavila2108/Godot-ps4-game/releases/download/Ps4_builder/godot-ps4.zip" \
             -o godot-ps4.zip
 
       - name: Conferir arquivos
         run: |
+          file godot-ps4.zip
+          unzip -tq godot-ps4.zip
           unzip -l godot-ps4.zip | head -80
