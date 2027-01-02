@@ -1,19 +1,22 @@
-name: Build PS4 PKG
+name: Inspecionar Godot PS4
 
 on:
   workflow_dispatch:
 
 jobs:
-  build:
+  inspect:
     runs-on: ubuntu-24.04
 
     steps:
       - name: Baixar projeto
         uses: actions/checkout@v4
 
-      - name: Verificar ambiente
+      - name: Baixar Godot PS4
         run: |
-          echo "Preparando compilacao PS4"
-          uname -a
-          git --version
-          cmake --version
+          curl -L \
+            "https://github.com/luandavila2108/Godot-ps4-game/releases/download/Ps4_builder/godot-ps4.zip" \
+            -o godot-ps4.zip
+
+      - name: Conferir arquivos
+        run: |
+          unzip -l godot-ps4.zip | head -80
